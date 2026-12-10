@@ -1,86 +1,61 @@
-# Pearson Hardman | Secure Cloud Migration to Microsoft Azure
+# Pearson Hardman — On-premises to Azure Migration Lab
 
-![Project status](https://img.shields.io/badge/status-in%20progress-blue)
-![Platform](https://img.shields.io/badge/cloud-Microsoft%20Azure-0078D4)
-![IaC](https://img.shields.io/badge/IaC-Terraform-7B42BC)
-![Focus](https://img.shields.io/badge/focus-Cloud%20%26%20Security-0A7F5C)
+A practical, step-by-step infrastructure project based on a fictional law firm. The goal is to build a small on-premises information system, understand how it works, then prepare and demonstrate its migration to Microsoft Azure.
 
-> **A hands-on enterprise infrastructure assessment, modernization and secure migration project.**
+> This is a learning lab. The company, users and data are fictional. The repository records what is actually configured; planned work is clearly identified.
 
-This repository documents the end-to-end transformation of the fictional **Pearson Hardman** law firm's on-premises information system into a governed, secure and maintainable Microsoft Azure environment.
+## 1. Lab environment
 
-The project is designed as a realistic engineering case study: understand the business first, assess the existing estate, define migration choices, design the target architecture, then implement and validate it incrementally.
-
-## Project objectives
-
-- Assess a representative on-premises environment and document dependencies, risks and constraints.
-- Select an appropriate migration approach per workload (rehost, replatform, refactor, replace or retire).
-- Design an Azure landing zone with clear subscription, identity, network, governance and security boundaries.
-- Automate repeatable infrastructure deployment with Terraform; evaluate CI/CD automation where appropriate.
-- Address operational readiness: monitoring, backup, disaster recovery, cost control and documentation.
-- Keep architectural decisions, implementation evidence and limitations traceable.
-
-## Fictional business context
-
-Pearson Hardman is a law firm with a head office and business-critical legal and administrative services. Its information system includes identity services, shared documents, a custom business application, a relational database and backup/storage components. The firm handles confidential client information, so security, availability, integrity and access traceability are central design drivers.
-
-All organization names, people, data and workloads in this case study are fictional. No real client data, credentials, secrets or production configuration should be committed.
-
-## Current lab baseline
-
-The first infrastructure building block has been deployed locally using Hyper-V:
-
-| Component | Current lab value |
+| Component | Configuration |
 |---|---|
-| Hypervisor | Microsoft Hyper-V on Windows 11 Pro |
+| Host | Windows 11 Pro |
+| Hypervisor | Hyper-V |
 | Domain | `cabinet.local` |
-| Domain controller | `DC01` |
-| Static IP | `10.10.10.10` |
-| Roles | Active Directory Domain Services and DNS |
-| Validation | Domain/DNS name resolution tested successfully |
+| Domain Controller | `DC01` |
+| DC01 IP address | `10.10.10.10` |
+| Roles installed | Active Directory Domain Services, DNS |
+| Validation | Domain and DNS name resolution tested successfully |
 
-This is a **laboratory baseline**, not a production-ready design. The remaining on-premises workloads are part of the target assessment and will be added/documented as the lab evolves.
+## 2. What has been done
 
-## Repository map
+- [x] Created the Windows Server virtual machine in Hyper-V.
+- [x] Configured the static IP address of DC01: `10.10.10.10`.
+- [x] Installed Active Directory Domain Services.
+- [x] Installed and configured DNS.
+- [x] Created the `cabinet.local` domain.
+- [x] Tested name resolution with `nslookup`.
 
-| Path | Purpose |
-|---|---|
-| [docs/](docs/) | Project charter, business context, baseline, assessment, migration and target design |
-| [architecture/](architecture/) | Architecture diagrams and Architecture Decision Records (ADRs) |
-| [infrastructure/terraform/](infrastructure/terraform/) | Azure infrastructure as code |
-| [lab/hyper-v/](lab/hyper-v/) | Local lab topology, build notes and validation |
-| [project-management/](project-management/) | Roadmap, work breakdown and delivery tracking |
+Detailed steps and the next user/group configuration are in **[the Hyper-V lab notes](lab/hyper-v/README.md)**.
 
-## Delivery approach
+## 3. Fictional users and groups
 
-1. **Discover** — define scope, business services, stakeholders and assumptions.
-2. **Assess** — inventory assets, map dependencies, classify data and identify risks.
-3. **Design** — define target architecture, landing zone, security and migration waves.
-4. **Build** — implement the lab and Azure foundations incrementally using reusable code.
-5. **Migrate** — execute workload-specific migration runbooks and validate outcomes.
-6. **Operate** — document monitoring, backup, recovery, cost management and handover.
+The lab uses characters from *Suits* as fictional employees:
 
-## Engineering principles
+| User | Role | Planned AD group |
+|---|---|---|
+| Jessica Pearson | Director | `GG_Direction` |
+| Harvey Specter | Lawyer | `GG_Avocats` |
+| Louis Litt | Lawyer | `GG_Avocats` |
+| Mike Ross | Lawyer | `GG_Avocats` |
 
-- Security and least privilege by design.
-- Infrastructure as Code, version control and peer-reviewable changes.
-- Explicit assumptions; no unsupported claims of production deployment.
-- Cost-aware labs: avoid leaving billable Azure resources running unnecessarily.
-- Repeatable validation and evidence for each meaningful milestone.
-- No secrets in Git: use local environment variables, secure secret stores and sanitized examples.
+**Status:** naming and group design defined; AD account/group creation will be marked complete once performed and tested.
 
-## Getting started
+## 4. Next steps
 
-Start with:
-1. [Project charter](docs/01-project-charter.md)
-2. [Business context](docs/02-business-context.md)
-3. [Current infrastructure baseline](docs/03-current-state.md)
-4. [Roadmap](project-management/roadmap.md)
+1. Create organizational units, users and security groups in Active Directory.
+2. Add a file server and configure shared folders with group-based permissions.
+3. Add a Linux application server and a MySQL database.
+4. Document the network and dependencies.
+5. Assess the infrastructure and choose a migration strategy for each workload.
+6. Build the Azure landing zone with Terraform and demonstrate the migration.
 
-## Status and scope
+## 5. Repository structure
 
-This is an evolving portfolio/lab project. Only components explicitly marked **implemented and validated** should be considered completed. Proposed Azure architecture and future migration steps are design work until deployment evidence is added.
+- `lab/hyper-v/` — practical lab steps, commands and configuration.
+- `README.md` — project overview and current progress.
+- `.gitignore` — excludes local files and sensitive material.
+- `LICENSE` — project license.
 
-## License
+## Working principle
 
-This project is released under the MIT License. See [LICENSE](LICENSE).
+Keep it simple: one practical step at a time, with the commands, configuration, screenshots or test results that prove what was done. No credentials, secrets or real personal data in this repository.
